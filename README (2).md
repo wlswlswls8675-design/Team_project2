@@ -2,7 +2,7 @@
 
 일별 기상(기온·습도)과 전력 사용량(power)으로 **이상 전력 사용일**을 탐지하는 Naïve Bayes를
 외부 ML 라이브러리 없이 직접 구현했습니다. 제출 파일 `bayes.py`는 파이썬 표준 라이브러리만 사용하며,
-교수님이 주신 스켈레톤(`report`, `load_raw_data`, `run`, `main`)을 그대로 유지하고
+교수님이 주신 본 코드(`report`, `load_raw_data`, `run`, `main`)을 그대로 유지하고
 `training()` / `predict()`를 구현했습니다.
 
 ## 저장소 구성
@@ -114,8 +114,8 @@ INFO:root:recall: 89.0%
 - `threshold`: 이상치가 11%로 드물어 0.5보다 약간 높은 값에서 유리
 - `var_smoothing`, `alpha`: 거의 평탄 (CV 차이 0.01 이하는 노이즈로 보고 기본값 유지)
 
-![tuning](results/hyperparameter_tuning.png)
-![selection](results/feature_selection.png)
+![tuning](hyperparameter_tuning.png)
+![selection](feature_selection.png)
 
 **모든 선택은 training.csv의 CV로만** 했고, testing.csv는 최종 평가에만 사용했습니다.
 
@@ -138,5 +138,6 @@ INFO:root:recall: 89.0%
 - 스켈레톤의 `report()`에서 0으로 나누는 경우(예측/정답에 이상치가 없을 때)만 0%로 처리하도록 방어 코드를 추가함. 그 외 동작은 원본과 동일.
 
 ## 7. 역할 분담 (Responsibility)
-팀원 1명이 중도 이탈하여 **개인으로 진행**했습니다 (담당 교수님 확인 완료).
-- 데이터 분석, 모델 구현, 피처 설계, 튜닝 실험, 자동 선택, 문서화 전체: <이름>
+팀원 분이 피치 못할 사정으로 많은 참여는 못하셨지만 최종 코드는 확인하시긴 했습니다. 
+
+강진현
